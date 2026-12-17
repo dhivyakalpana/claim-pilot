@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: decision-agent
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: decision-agent
+      auto-offset-reset: earliest
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+  timeout-ms: ${GEMINI_TIMEOUT_MS:6000}
+decision:
+  auto-approve-limit: ${DECISION_AUTO_APPROVE_LIMIT:5000}
+  fraud-refer-score: ${DECISION_FRAUD_REFER_SCORE:60}

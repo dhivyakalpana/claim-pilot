@@ -1,0 +1,19 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: fraud-agent
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: fraud-agent
+      auto-offset-reset: earliest
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+  timeout-ms: ${GEMINI_TIMEOUT_MS:6000}

@@ -1,0 +1,31 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: coverage-agent
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: coverage-agent
+      auto-offset-reset: earliest
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/claimpilot?currentSchema=policies,public}
+    username: ${DB_USER:claimpilot}
+    password: ${DB_PASSWORD:claimpilot}
+  flyway:
+    schemas: policies
+    default-schema: policies
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+  embedding-model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+  timeout-ms: ${GEMINI_TIMEOUT_MS:6000}
